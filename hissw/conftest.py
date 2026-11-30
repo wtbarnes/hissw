@@ -3,8 +3,6 @@ Test setup
 """
 import pytest
 
-import hissw
-
 
 def pytest_addoption(parser):
     parser.addoption('--idl-home', action='store', default=None,
@@ -13,20 +11,17 @@ def pytest_addoption(parser):
                      help='Path to top of SSW tree')
 
 
-def _path_or_skip(request, name):
-    # Skip rather than error, so the tests that need no IDL can run anywhere
-    option = '--' + name.replace('_', '-')
-    path = request.config.getoption(option)
-    if path is None and hissw.defaults.get(name) is None:
-        pytest.skip(f'Needs {option} or {name} set in the hisswrc file.')
+@pytest.fixture
+def idl_home(request):
+    path = request.config.getoption('--idl-home')
+    if path is None:
+        pytest.skip('Needs --idl-home.')
     return path
 
 
 @pytest.fixture
-def idl_home(request):
-    return _path_or_skip(request, 'idl_home')
-
-
-@pytest.fixture
 def ssw_home(request):
-    return _path_or_skip(request, 'ssw_home')
+    path = request.config.getoption('--ssw-home')
+    if path is None:
+        pytest.skip('Needs --ssw-home.')
+    return path
