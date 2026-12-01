@@ -1,12 +1,12 @@
 # hiss(w)
 
-The [SolarSoftware](http://www.lmsal.com/solarsoft/) (SSW) stack contains nearly every piece of software a solar physicist needs.
-While libraries like [Astropy](http://www.astropy.org/), [SunPy](http://sunpy.org/), and [ChiantiPy](https://github.com/chianti-atomic/ChiantiPy) provide Python equivalents to many of these IDL packages, there's still a lot of functionality only available in SSW.
+The [SolarSoftware](https://www.lmsal.com/solarsoft/) (SSW) stack contains nearly every piece of software a solar physicist needs.
+While libraries like [Astropy](https://www.astropy.org/), [SunPy](https://sunpy.org/), and [ChiantiPy](https://github.com/chianti-atomic/ChiantiPy) provide Python equivalents to many of these IDL packages, there's still a lot of functionality only available in SSW.
 
 **hissw** (*hiss* (like a snake) + SSW) is a (*VERY*) lightweight (~1 file) Python package that allows you to write IDL scripts (either inline or in a separate file) which use your installed SSW packages and return the results to your local Python namespace.
 hissw uses Jinja2 templates to generate SSW startup scripts and then runs your IDL code using `subprocess`, i.e. the shell.
 You can also use Jinja syntax to inject arguments from Python into IDL.
-The results are then saved to a file and then loaded back in using the amazing [`readsav()` function in `scipy.io`](https://docs.scipy.org/doc/scipy-0.14.0/reference/generated/scipy.io.readsav.html).
+The results are then saved to a file and then loaded back in using the amazing [`readsav()` function in `scipy.io`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.io.readsav.html).
 
 ## Install and Configuration
 
@@ -21,7 +21,7 @@ To install hissw and its dependencies,
 pip install hissw
 ```
 
-You can also install the above dependencies with [`conda`](https://www.anaconda.com/download/).
+You can also install the above dependencies with [`conda`](https://github.com/conda-forge/miniforge).
 Alternatively, you can download and install the source yourself,
 
 ```shell
@@ -51,7 +51,7 @@ pytest
 `hissw` is a hack, albeit a clever one.
 In general, the methodology employed here (round-tripping everything in memory to disk) is a *terrible idea*.
 There's no shared memory between Python and IDL or anything fancy like that.
-If you're interested in something more complicated (and harder to install), you may want to check out the more official [Python-to-IDL bridge](https://www.harrisgeospatial.com/docs/Python.html).
+If you're interested in something more complicated (and harder to install), you may want to check out the more official [Python-to-IDL bridge](https://www.nv5geospatialsoftware.com/docs/Python.html).
 
 ## Word(s) of Caution
 
@@ -83,5 +83,5 @@ This filter can be used as follows, where `var` is a (scalar or array) variable 
 var = {{ var | force_double_precision }}
 ```
 
-This filter uses the builtin [`float.as_integer_ratio`](https://docs.python.org/3/library/stdtypes.html#float.as_integer_ratio) method to represent floating point values as division operations between integer values to ensure that precision is not lost in the string representation Python values in the resulting IDL script.
+This filter uses the builtin [`float.as_integer_ratio`](https://docs.python.org/3/builtins/stdtypes.html#float.as_integer_ratio) method to represent floating point values as division operations between integer values to ensure that precision is not lost in the string representation Python values in the resulting IDL script.
 If used in combination with other filters, this filter should be used last.

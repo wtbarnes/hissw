@@ -21,7 +21,7 @@ plt.imshow(results['mask'])
 This should generate a plot that looks something like this, ![Example 1](../images/ex1.png)
 
 But what if we want to input the size of our upper triangular array with Python?
-We can use [Jinja templating syntax](http://jinja.pocoo.org/docs/2.10/templates/#synopsis) in our IDL script and then pass in an argument for `n`,
+We can use [Jinja templating syntax](https://jinja.palletsprojects.com/en/stable/templates/#synopsis) in our IDL script and then pass in an argument for `n`,
 
 ```python
 script = '''
