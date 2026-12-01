@@ -62,5 +62,9 @@ hissw = ["templates/*"]
 # So that hissw/conftest.py, which defines --idl-home, is loaded before the options are parsed
 testpaths = ["hissw"]
 
-[tool.codespell]
-skip = "*.fts,*.fits,venv,*.pro,*.asdf,*.sh"
+[tool.typos.default]
+locale = "en-us"
+
+[tool.typos.default.extend-words]
+# The extension of IDL save files
+sav = "sav"

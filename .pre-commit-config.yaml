@@ -40,9 +40,9 @@ repos:
       - id: mixed-line-ending
         exclude: ".*(.fits|.fts|.fit|.txt|.bib|.asdf|.sh|tca.*)"
 
-  - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.3
+  # The official hook moves its v1 tag, which pre-commit warns about: see
+  # https://github.com/python-trio/trio/pull/3255
+  - repo: https://github.com/adhtruong/mirrors-typos
+    rev: v1.50.3
     hooks:
-      - id: codespell
-        additional_dependencies:
-        - tomli
+      - id: typos
