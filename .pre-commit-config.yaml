@@ -4,6 +4,15 @@ repos:
     hooks:
       - id: ruff-check
         args: ["--fix"]
+      - id: ruff-format
+        types: [python]
+
+  - repo: https://github.com/PyCQA/docformatter
+    rev: v1.7.8
+    hooks:
+      - id: docformatter
+        types: [python]
+        args: ["--black", "--pre-summary-newline", "--pre-summary-space", "--make-summary-multi-line", "--close-quotes-on-newline", "--in-place"]
 
   - repo: https://github.com/PyCQA/isort
     rev: 9.0.2
@@ -32,12 +41,12 @@ repos:
       - id: mixed-line-ending
         exclude: ".*(.fits|.fts|.fit|.txt|.bib|.asdf|.sh|tca.*)"
 
-  - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.3
+  # The official hook moves its v1 tag, which pre-commit warns about: see
+  # https://github.com/python-trio/trio/pull/3255
+  - repo: https://github.com/adhtruong/mirrors-typos
+    rev: v1.50.3
     hooks:
-      - id: codespell
-        additional_dependencies:
-        - tomli
+      - id: typos
 
   - repo: https://github.com/rvben/rumdl-pre-commit
     rev: v0.3.10

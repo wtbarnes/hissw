@@ -1,12 +1,15 @@
 """
-Define some useful Jinja2 filters
+Define some useful Jinja2 filters.
 """
+
 import numpy as np
 
-__all__ = ['units_filter',
-           'log10_filter',
-           'string_list_filter',
-           'force_double_precision_filter',]
+__all__ = [
+    "units_filter",
+    "log10_filter",
+    "string_list_filter",
+    "force_double_precision_filter",
+]
 
 
 def units_filter(quantity, unit):
@@ -14,8 +17,9 @@ def units_filter(quantity, unit):
     Convert quantity to given units and extract value.
     """
     import astropy.units as u  # Avoid astropy as a hard dependency
+
     if not isinstance(quantity, u.Quantity):
-        raise u.UnitsError(f'Value must be a quantity with units compatible with {unit}')
+        raise u.UnitsError(f"Value must be a quantity with units compatible with {unit}")
     # tolist: NumPy 2 scalars in a list print as np.float64(...), not valid IDL
     return quantity.to_value(unit).tolist()
 
@@ -41,10 +45,10 @@ def force_double_precision_filter(value):
     """
     Force a number (or array of numbers) to have double precision in IDL.
 
-    hissw relies on string representations of Python objects when inserting
-    values into the resulting IDL script. However, the default string representation
-    of Python floats is truncated well below the actual floating point precision.
-    See https://docs.python.org/3/tutorial/floatingpoint.html#floating-point-arithmetic-issues-and-limitations.
+    hissw relies on string representations of Python objects when inserting values into
+    the resulting IDL script. However, the default string representation of Python
+    floats is truncated well below the actual floating point precision. See
+    https://docs.python.org/3/tutorial/floatingpoint.html#floating-point-arithmetic-issues-and-limitations.
     Thus, to preserve precision, this filter uses the `as_integer_ratio` method
     to represent floating point values as division operations between integer values
     to ensure that precision is preserved when passing floating point values from
@@ -62,8 +66,8 @@ def force_double_precision_filter(value):
         value = float(value)  # NumPy integers have no as_integer_ratio
         # NaN and infinity have no integer ratio, so use IDL's own names for them
         if np.isnan(value):
-            return '!values.d_nan'
+            return "!values.d_nan"
         if np.isinf(value):
-            return ('-' if value < 0 else '') + '!values.d_infinity'
+            return ("-" if value < 0 else "") + "!values.d_infinity"
         a, b = value.as_integer_ratio()
-        return f'{a}d / {b}d'
+        return f"{a}d / {b}d"
