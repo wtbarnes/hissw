@@ -2,17 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://wtbarnes.github.io/hissw/</loc>
-         <lastmod>2024-02-06</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://wtbarnes.github.io/hissw/examples/aia_example/</loc>
-         <lastmod>2024-02-06</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://wtbarnes.github.io/hissw/examples/simple_example/</loc>
-         <lastmod>2024-02-06</lastmod>
-         <changefreq>daily</changefreq>
+         <lastmod>2026-12-01</lastmod>
     </url>
 </urlset>
