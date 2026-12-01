@@ -1,5 +1,5 @@
 """
-Define some useful Jinja2 filters
+Define some useful Jinja2 filters.
 """
 
 import numpy as np
@@ -45,10 +45,10 @@ def force_double_precision_filter(value):
     """
     Force a number (or array of numbers) to have double precision in IDL.
 
-    hissw relies on string representations of Python objects when inserting
-    values into the resulting IDL script. However, the default string representation
-    of Python floats is truncated well below the actual floating point precision.
-    See https://docs.python.org/3/tutorial/floatingpoint.html#floating-point-arithmetic-issues-and-limitations.
+    hissw relies on string representations of Python objects when inserting values into
+    the resulting IDL script. However, the default string representation of Python
+    floats is truncated well below the actual floating point precision. See
+    https://docs.python.org/3/tutorial/floatingpoint.html#floating-point-arithmetic-issues-and-limitations.
     Thus, to preserve precision, this filter uses the `as_integer_ratio` method
     to represent floating point values as division operations between integer values
     to ensure that precision is preserved when passing floating point values from

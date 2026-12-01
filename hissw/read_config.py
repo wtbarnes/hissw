@@ -1,5 +1,5 @@
 """
-Read some default options if possible
+Read some default options if possible.
 """
 
 import configparser

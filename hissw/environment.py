@@ -1,5 +1,5 @@
 """
-Build SSW scripts from Jinja 2 templates
+Build SSW scripts from Jinja 2 templates.
 """
 
 import datetime
@@ -19,7 +19,7 @@ from hissw.util import IDLLicenseError, IDLNotFoundError, SSWIDLError, SSWNotFou
 
 class Environment:
     """
-    Environment for running SSW and IDL scripts
+    Environment for running SSW and IDL scripts.
 
     Parameters
     ----------
@@ -126,7 +126,7 @@ class Environment:
     @property
     def executable(self):
         """
-        Path to executable for running code
+        Path to executable for running code.
         """
         if self.idl_only:
             return self.idl_home / "bin" / "idl"
@@ -135,7 +135,7 @@ class Environment:
 
     def render_script(self, script, args):
         """
-        Render custom IDL scripts from templates and input arguments
+        Render custom IDL scripts from templates and input arguments.
         """
         # NOTE: purposefully using os.path.isfile instead of pathlib.Path.is_file
         # because the latter may throw an exception when the string is really long.
@@ -148,7 +148,7 @@ class Environment:
 
     def custom_script(self, script, args):
         """
-        Generate the script that will be executed
+        Generate the script that will be executed.
         """
         body = self.render_script(script, args)
         header = self.render_script(self.header, args)
@@ -158,14 +158,14 @@ class Environment:
 
     def procedure_script(self, script, save_vars, save_filename):
         """
-        Render inner procedure file
+        Render inner procedure file.
         """
         params = {"_script": script, "_save_vars": save_vars, "_save_filename": save_filename}
         return self.env.get_template("procedure.pro").render(**params)
 
     def command_script(self, procedure_filename):
         """
-        Generate parent IDL script
+        Generate parent IDL script.
         """
         params = {
             "ssw_paths": self.ssw_paths,
@@ -177,7 +177,7 @@ class Environment:
 
     def shell_script(self, command_filename):
         """
-        Generate shell script for starting up SSWIDL
+        Generate shell script for starting up SSWIDL.
         """
         params = {
             "executable": self.executable,
@@ -271,7 +271,7 @@ class Environment:
 
     def _check_for_errors(self, output, save_filename, raise_exceptions=True):
         """
-        Check IDL output to try and decide if an error has occurred
+        Check IDL output to try and decide if an error has occurred.
         """
         stdout = output.stdout
         stderr = output.stderr

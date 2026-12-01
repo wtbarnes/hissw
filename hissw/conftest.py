@@ -1,5 +1,5 @@
 """
-Test setup
+Test setup.
 """
 
 import pytest

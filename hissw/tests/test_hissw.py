@@ -1,5 +1,5 @@
 """
-Module level tests
+Module level tests.
 """
 
 import os
@@ -82,7 +82,7 @@ def test_idl_only_script_does_not_set_ssw(render_env):
 
 def test_exception_idl_command(idl_env):
     """
-    Test exception catching
+    Test exception catching.
     """
     with pytest.raises(SSWIDLError):
         _ = idl_env.run("foobar")
@@ -102,7 +102,7 @@ def test_exception_missing_idl(tmp_path):
 
 def test_no_args(idl_env):
     """
-    No input arguments and no calls to SSW functions
+    No input arguments and no calls to SSW functions.
     """
     script = """
     n = 5
@@ -116,7 +116,7 @@ def test_no_args(idl_env):
 
 def test_with_args(idl_env):
     """
-    No calls to SSW functions
+    No calls to SSW functions.
     """
     script = """
     n = {{ n }}
@@ -178,7 +178,7 @@ def test_missing_argument_raises(render_env):
 
 def test_aia_response_functions(ssw_env):
     """
-    Compute AIA response functions using AIA packages in SSW
+    Compute AIA response functions using AIA packages in SSW.
     """
     script = """response = aia_get_response(/{{ flags | join(',/') }})
     ; Pull needed elements out of structure

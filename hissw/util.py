@@ -1,5 +1,5 @@
 """
-Any utility functions
+Any utility functions.
 """
 
 __all__ = ["SSWIDLError", "SSWNotFoundError", "IDLLicenseError", "IDLNotFoundError"]
@@ -7,7 +7,7 @@ __all__ = ["SSWIDLError", "SSWNotFoundError", "IDLLicenseError", "IDLNotFoundErr
 
 class SSWIDLError(Exception):
     """
-    An error to raise when something goes wrong in SSW
+    An error to raise when something goes wrong in SSW.
     """
 
     pass
@@ -15,7 +15,7 @@ class SSWIDLError(Exception):
 
 class SSWNotFoundError(Exception):
     """
-    An error to raise when an SSW installation cannot be found
+    An error to raise when an SSW installation cannot be found.
     """
 
     pass
@@ -23,7 +23,7 @@ class SSWNotFoundError(Exception):
 
 class IDLLicenseError(Exception):
     """
-    An error to raise when IDL cannot find a license
+    An error to raise when IDL cannot find a license.
     """
 
     pass
@@ -31,7 +31,7 @@ class IDLLicenseError(Exception):
 
 class IDLNotFoundError(Exception):
     """
-    An error to raise when an IDL installation cannot be found
+    An error to raise when an IDL installation cannot be found.
     """
 
     pass

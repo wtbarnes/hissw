@@ -7,9 +7,8 @@ def _init_log():
     """
     Initializes the fiasco log.
 
-    In most circumstances this is called automatically when importing
-    fiasco. This code is based on that provided by Astropy see
-    "licenses/ASTROPY.rst".
+    In most circumstances this is called automatically when importing fiasco. This code
+    is based on that provided by Astropy see "licenses/ASTROPY.rst".
     """
     orig_logger_cls = logging.getLoggerClass()
     log = logging.getLogger("hissw")
