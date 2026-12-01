@@ -64,3 +64,9 @@ testpaths = ["hissw"]
 
 [tool.codespell]
 skip = "*.fts,*.fits,venv,*.pro,*.asdf,*.sh"
+
+[tool.rumdl.MD013]
+# The docs keep one sentence per line, however long the sentence
+paragraphs = false
+reflow = true
+reflow-mode = "sentence-per-line"
