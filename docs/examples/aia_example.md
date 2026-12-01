@@ -1,3 +1,5 @@
+# AIA Response Functions
+
 The temperature response functions of the EUV channels of the Atmospheric Imaging Assembly (AIA) are used to understand the temperature of the plasma observed by the different telescopes on the instrument.
 While these are difficult to calculate, SSW provides a single simple routine to calculate them.
 
@@ -58,7 +60,8 @@ Finally, plot the response functions for all 6 EUV channels, showing the origina
 t = 10.**ssw_resp['logte']
 for i,channel in enumerate([94,131,171,193,211,335]):
     plt.plot(t, ssw_resp[f'resp{channel}'], 'o', color=f'C{i}', markevery=3)
-    plt.plot(temperature, ssw_resp[f'interp_resp{channel}'], '-', color=f'C{i}', label=f'{channel}')
+    plt.plot(temperature, ssw_resp[f'interp_resp{channel}'], '-',
+             color=f'C{i}', label=f'{channel}')
 plt.xlabel(r'$T$ [K]')
 plt.ylabel('Response')
 plt.xscale('log')

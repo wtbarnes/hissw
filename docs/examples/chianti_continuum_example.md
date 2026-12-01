@@ -1,3 +1,5 @@
+# CHIANTI Continuum
+
 A hot, optically thin plasma emits a continuum made up mostly of free-free emission (bremsstrahlung) and free-bound emission.
 The [CHIANTI](https://www.chiantidatabase.org/) atomic database, which is distributed with SSW, has an IDL routine for each.
 

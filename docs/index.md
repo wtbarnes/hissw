@@ -18,16 +18,16 @@ hissw has two dependencies,
 To install hissw and its dependencies,
 
 ```shell
-$ pip install hissw
+pip install hissw
 ```
 
 You can also install the above dependencies with [`conda`](https://www.anaconda.com/download/).
 Alternatively, you can download and install the source yourself,
 
 ```shell
-$ git clone https://github.com/wtbarnes/hissw.git
-$ cd hissw
-$ pip install .
+git clone https://github.com/wtbarnes/hissw.git
+cd hissw
+pip install .
 ```
 
 Lastly, you can set the locations of your IDL and SSW installs in a configuration file located in `$HOME/.hissw/hisswrc`,
@@ -43,10 +43,10 @@ Note that if you do not create this file, **you will be required to specify it e
 If you've downloaded the source, you can run the tests (requires `pytest` to be installed) to make sure everything is working properly,
 
 ```shell
-$ pytest
+pytest
 ```
 
-## Bridging the IDL-Python Gap the Bad Way...
+## Bridging the IDL-Python Gap the Bad Way
 
 `hissw` is a hack, albeit a clever one.
 In general, the methodology employed here (round-tripping everything in memory to disk) is a *terrible idea*.
@@ -74,7 +74,7 @@ If you're interested in something more complicated (and harder to install), you 
 ## A Note on Preserving Precision between Python and IDL
 
 `hissw` relies on string representations of Python objects when inserting values into the resulting IDL script.
-However, [the default string representation of Python floats is truncated well below the actual floating point precision.](https://docs.python.org/3/tutorial/floatingpoint.html#floating-point-arithmetic-issues-and-limitations)
+However, [the default string representation of Python floats is truncated well below the actual floating point precision](https://docs.python.org/3/tutorial/floatingpoint.html#floating-point-arithmetic-issues-and-limitations).
 This can result in a loss of precision when injecting floating point values into IDL from Python as documented in [this issue](https://github.com/wtbarnes/hissw/issues/31).
 Thus, to ensure that floating point values are accurately represented, hissw provides the `force_double_precision` filter.
 This filter can be used as follows, where `var` is a (scalar or array) variable containing a floating point value,

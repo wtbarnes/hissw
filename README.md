@@ -12,7 +12,7 @@ See the [docs](https://wtbarnes.github.io/hissw/) for more info.
 To install hissw,
 
 ```shell
-$ pip install hissw
+pip install hissw
 ```
 
 which will automatically install the package and its dependencies.
@@ -23,15 +23,16 @@ Additionally, you'll need a local install of IDL and the [Solarsoft library](htt
 Alternatively, you can install hissw from GitHub,
 
 ```shell
-$ git clone https://github.com/wtbarnes/hissw.git
-$ cd hissw && python -m pip install -e ".[test]"
+git clone https://github.com/wtbarnes/hissw.git
+cd hissw && python -m pip install -e ".[test]"
 ```
 
 and then run the tests to make sure everything is working alright.
 Note that you must specify paths to SSW and IDL appropriately.
 
 ```shell
-$ pytest --ssw-home=<path to top of SSW tree> --idl-home=<path to top level dir of IDL install>
+pytest --ssw-home=<path to top of SSW tree> \
+       --idl-home=<path to top level dir of IDL install>
 ```
 
 **Note: hissw relies on executing several shell commands.
