@@ -13,7 +13,7 @@ i = REBIN(LINDGEN(n), n, n)
 j = REBIN(TRANSPOSE(LINDGEN(n)), n, n)
 mask = (i GE j)
 '''
-ssw = hissw.Environment()
+ssw = hissw.Environment(idl_only=True)
 results = ssw.run(script)
 plt.imshow(results['mask'])
 ```
