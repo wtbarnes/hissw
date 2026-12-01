@@ -2,8 +2,8 @@
 Read some default options if possible.
 """
 
-import configparser
 import pathlib
+import configparser
 
 HISSW_DIR = pathlib.Path.home() / ".hissw"
 HISSW_RC = HISSW_DIR / "hisswrc"

@@ -3,13 +3,14 @@ Module level tests.
 """
 
 import os
-import subprocess
 import sys
+import subprocess
 
-import astropy.units as u
 import jinja2
 import numpy as np
 import pytest
+
+import astropy.units as u
 
 import hissw
 from hissw import IDLLicenseError, IDLNotFoundError, SSWIDLError, SSWNotFoundError

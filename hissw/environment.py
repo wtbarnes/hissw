@@ -2,12 +2,12 @@
 Build SSW scripts from Jinja 2 templates.
 """
 
-import datetime
 import os
 import pathlib
-import subprocess
+import datetime
 import tempfile
 import warnings
+import subprocess
 
 import jinja2
 from scipy.io import readsav
