@@ -252,7 +252,7 @@ def test_default_ssw_var(ssw_env):
     assert res['foo'].decode('utf-8') == str(ssw_env.ssw_home)
 
 
-def test_forced_colour_not_passed_to_idl(idl_env, monkeypatch):
+def test_forced_color_not_passed_to_idl(idl_env, monkeypatch):
     # See https://github.com/wtbarnes/hissw/issues/37
     monkeypatch.setenv('CLICOLOR_FORCE', '1')
     monkeypatch.setenv('FORCE_COLOR', '1')
@@ -405,7 +405,7 @@ def test_raise_exceptions_false(idl_env):
 
 
 def test_license_error(render_env, tmp_path):
-    # The message IDL 9.3 prints when it cannot find a licence
+    # The message IDL 9.3 prints when it cannot find a license
     output = subprocess.CompletedProcess([], 0, stdout='', stderr='% Failed to acquire license.')
     with pytest.raises(IDLLicenseError):
         render_env._check_for_errors(output, tmp_path / 'idl_vars.sav')

@@ -233,7 +233,7 @@ class Environment:
         return results
 
     def _run_shell_script(self, path):
-        # Jupyter sets these to force colour onto pipes, which on macOS puts
+        # Jupyter sets these to force color onto pipes, which on macOS puts
         # escape codes in the filenames IDL's findfile reads back from `ls`.
         # See https://github.com/wtbarnes/hissw/issues/37
         env = {k: v for k, v in os.environ.items()
