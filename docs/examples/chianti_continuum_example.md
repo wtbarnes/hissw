@@ -1,4 +1,7 @@
-A hot, optically thin plasma emits a continuum made up mostly of free-free emission (bremsstrahlung) and free-bound emission. The [CHIANTI](https://www.chiantidatabase.org/) atomic database, which is distributed with SSW, has an IDL routine for each.
+# CHIANTI Continuum
+
+A hot, optically thin plasma emits a continuum made up mostly of free-free emission (bremsstrahlung) and free-bound emission.
+The [CHIANTI](https://www.chiantidatabase.org/) atomic database, which is distributed with SSW, has an IDL routine for each.
 
 First, import the needed libraries.
 
@@ -10,9 +13,12 @@ import numpy as np
 import hissw
 ```
 
-Next, write the IDL code. `freefree` and `freebound` take a list of temperatures and a list of wavelengths, which we inject from Python and convert to the units CHIANTI expects with the `to_unit` filter. The `force_double_precision` filter passes them to IDL as doubles, which IDL would otherwise read as single precision.
+Next, write the IDL code.
+`freefree` and `freebound` take a list of temperatures and a list of wavelengths, which we inject from Python and convert to the units CHIANTI expects with the `to_unit` filter.
+The `force_double_precision` filter passes them to IDL as doubles, which IDL would otherwise read as single precision.
 
-Unless an abundance file is passed, both routines open a window to choose one, and fail when there is no display to show it on. CHIANTI defines `!abund_file` and `!ioneq_file` when SSW starts, so pass those to run without asking.
+Unless an abundance file is passed, both routines open a window to choose one, and fail when there is no display to show it on.
+CHIANTI defines `!abund_file` and `!ioneq_file` when SSW starts, so pass those to run without asking.
 
 ```python
 script = '''
@@ -23,7 +29,8 @@ freebound, temperature, wavelength, free_bound, abund_file=!abund_file, ioneq_fi
 '''
 ```
 
-Set up the inputs with units, load the CHIANTI package, and run the script. `save_vars` returns only the two results.
+Set up the inputs with units, load the CHIANTI package, and run the script.
+`save_vars` returns only the two results.
 
 ```python
 temperature = [1, 3, 10] * u.MK
@@ -33,7 +40,8 @@ continuum = ssw.run(script, args={'temperature': temperature, 'wavelength': wave
                     save_vars=['free_free', 'free_bound'])
 ```
 
-Each result has one row per temperature and is in units of 10^-40 erg cm^3 s^-1 sr^-1 Angstrom^-1. Finally, plot both for each temperature,
+Each result has one row per temperature and is in units of 10^-40 erg cm^3 s^-1 sr^-1 Angstrom^-1.
+Finally, plot both for each temperature,
 
 ```python
 for i, t in enumerate(temperature):
@@ -47,4 +55,5 @@ plt.ylim(1e11, 1e15)
 plt.legend(title='free-free (solid), free-bound (dashed)', loc='upper left')
 plt.show()
 ```
+
 ![CHIANTI continuum](../images/exCHIANTI.png)

@@ -33,6 +33,7 @@ repos:
       - id: trailing-whitespace
         exclude: ".*(.fits|.fts|.fit|.txt|.pro|.asdf|.sh)"
       - id: check-yaml
+      - id: check-toml
       - id: debug-statements
       - id: check-added-large-files
       - id: end-of-file-fixer
@@ -46,3 +47,11 @@ repos:
     rev: v1.50.3
     hooks:
       - id: typos
+      - id: codespell
+        additional_dependencies:
+        - tomli
+
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.3.10
+    hooks:
+      - id: rumdl-check
