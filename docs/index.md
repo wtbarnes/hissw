@@ -1,7 +1,7 @@
 # hiss(w)
 
 The [SolarSoftware](https://www.lmsal.com/solarsoft/) (SSW) stack contains nearly every piece of software a solar physicist needs.
-While libraries like [Astropy](https://www.astropy.org/), [SunPy](https://sunpy.org/), and [ChiantiPy](https://github.com/chianti-atomic/ChiantiPy) provide Python equivalents to many of these IDL packages, there's still a lot of functionality only available in SSW.
+While libraries like [Astropy](https://www.astropy.org/), [SunPy](https://sunpy.org/), [ChiantiPy](https://github.com/chianti-atomic/ChiantiPy), and [fiasco](https://github.com/wtbarnes/fiasco) provide Python equivalents to many of these IDL packages, there's still a lot of functionality only available in SSW.
 
 **hissw** (*hiss* (like a snake) + SSW) is a (*VERY*) lightweight (~1 file) Python package that allows you to write IDL scripts (either inline or in a separate file) which use your installed SSW packages and return the results to your local Python namespace.
 hissw uses Jinja2 templates to generate SSW startup scripts and then runs your IDL code using `subprocess`, i.e. the shell.
