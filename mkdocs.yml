@@ -18,6 +18,7 @@ nav:
 
 theme:
   name: 'material'
+  variant: classic
   palette:
     primary: 'orange'
     accent: 'yellow'
