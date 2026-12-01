@@ -17,7 +17,7 @@ jobs:
           pip install .[docs]
       - name: Build Docs
         run: |
-          mkdocs build -d site
+          zensical build
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@4.1.4
         with:

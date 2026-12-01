@@ -47,7 +47,7 @@ Source = "https://github.com/wtbarnes/hissw/"
 all = ["hissw"]
 astropy = ["hissw", "astropy>=6.1.7"]
 test = ["hissw[all]", "pytest>=8.3.4", "astropy>=6.1.7"]
-docs = ["hissw[all]", "mkdocs>=1.6.0", "mkdocs-material>=9.5.46"]
+docs = ["hissw[all]", "zensical>=0.0.3"]
 dev = ["hissw[test,docs]"]
 
 [tool.setuptools.packages.find]

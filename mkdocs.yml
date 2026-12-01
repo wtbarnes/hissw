@@ -14,9 +14,11 @@ nav:
 - Examples:
     - 'Simple Example' : 'examples/simple_example.md'
     - 'AIA Response Functions' : 'examples/aia_example.md'
+    - 'CHIANTI Continuum' : 'examples/chianti_continuum_example.md'
 
 theme:
   name: 'material'
+  variant: classic
   palette:
     primary: 'orange'
     accent: 'yellow'
