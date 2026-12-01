@@ -45,9 +45,9 @@ def test_rendered_scripts():
                             ssw_packages=['sdo/aia', 'chianti'], ssw_paths=['aia', 'xrt'],
                             extra_paths=['/my/code'])
     shell = env.shell_script('command.pro')
-    assert 'setenv SSW /ssw\n' in shell
+    assert f'setenv SSW {env.ssw_home}\n' in shell
     assert 'setenv SSW_INSTR "sdo/aia chianti"\n' in shell
-    assert 'setenv IDL_DIR /idl\n' in shell
+    assert f'setenv IDL_DIR {env.idl_home}\n' in shell
     assert 'sswidl command.pro' in shell
     command = env.command_script('procedure.pro')
     assert 'ssw_path,/aia, /xrt\n' in command
