@@ -13,9 +13,15 @@ def pytest_addoption(parser):
 
 @pytest.fixture
 def idl_home(request):
-    return request.config.getoption('--idl-home')
+    path = request.config.getoption('--idl-home')
+    if path is None:
+        pytest.skip('Needs --idl-home.')
+    return path
 
 
 @pytest.fixture
 def ssw_home(request):
-    return request.config.getoption('--ssw-home')
+    path = request.config.getoption('--ssw-home')
+    if path is None:
+        pytest.skip('Needs --ssw-home.')
+    return path
