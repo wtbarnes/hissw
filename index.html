@@ -558,7 +558,7 @@
 <p>You can also install the above dependencies with <a href="https://www.anaconda.com/download/"><code>conda</code></a>. Alternatively, you can download and install the source yourself,</p>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/wtbarnes/hissw.git
 $<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>hissw
-$<span class="w"> </span>python<span class="w"> </span>setup.py<span class="w"> </span>install
+$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </code></pre></div>
 <p>Lastly, you can set the locations of your IDL and SSW installs in a configuration file located in <code>$HOME/.hissw/hisswrc</code>,</p>
 <div class="highlight"><pre><span></span><code><span class="k">[hissw]</span>
@@ -578,6 +578,8 @@ $<span class="w"> </span>python<span class="w"> </span>setup.py<span class="w"> 
 <li>Relies on executing shell commands with the <code>subprocess</code> module. I've only tested this on Linux and macOS. <strong>Windows users may encounter difficulties.</strong></li>
 <li>Be careful when injecting large pieces of data into your IDL script as this must be written to a file. It may be better to load it at (IDL) runtime.</li>
 <li>Widgets and plotting will (likely) <strong>not</strong> work</li>
+<li>Your script, header and footer run inside a single IDL procedure, so they cannot define procedures or functions. Put those in <code>.pro</code> files and pass their directory with <code>extra_paths</code>.</li>
+<li>Scripts are Jinja templates, so <code>{{</code>, <code>{%</code> and <code>{#</code> in your IDL code are read as Jinja syntax. Wrap such code in a raw block, e.g. <code>{% raw %}print, 1, format='(%"{%d}")'{% endraw %}</code>.</li>
 <li>This has <strong>not</strong> been tested extensively against all SSW/IDL functionality. There are likely many cases where hissw will not work. <a href="https://github.com/wtbarnes/hissw/issues">Bug reports</a> and <a href="https://github.com/wtbarnes/hissw/pulls">pull requests</a> welcome!</li>
 </ul>
 <h2 id="a-note-on-preserving-precision-between-python-and-idl">A Note on Preserving Precision between Python and IDL</h2>
