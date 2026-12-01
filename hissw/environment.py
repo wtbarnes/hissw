@@ -226,15 +226,13 @@ class Environment:
                 with open(filename, 'w') as f:
                     f.write(filescript)
             # Execute
-            stderr = self._run_shell_script(shell_filename, raise_exceptions)
-            if not save_filename.exists():
-                # IDL never reached the save, e.g. an early return or a missing tcsh
-                raise SSWIDLError(f'IDL did not save any results.\n{stderr}')
+            cmd_output = self._run_shell_script(shell_filename)
+            self._check_for_errors(cmd_output, save_filename, raise_exceptions=raise_exceptions)
             results = readsav(save_filename)
 
         return results
 
-    def _run_shell_script(self, path, raise_exceptions):
+    def _run_shell_script(self, path):
         # Jupyter sets these to force colour onto pipes, which on macOS puts
         # escape codes in the filenames IDL's findfile reads back from `ls`.
         # See https://github.com/wtbarnes/hissw/issues/37
@@ -251,10 +249,9 @@ class Environment:
             errors='replace',
             env=env,
         )
-        self._check_for_errors(cmd_output, raise_exceptions=raise_exceptions)
-        return cmd_output.stderr
+        return cmd_output
 
-    def _check_for_errors(self, output, raise_exceptions=True):
+    def _check_for_errors(self, output, save_filename, raise_exceptions=True):
         """
         Check IDL output to try and decide if an error has occurred
         """
@@ -269,3 +266,6 @@ class Environment:
                 raise IDLLicenseError(stderr)
         self.log.warning(stderr)
         self.log.info(stdout)
+        if not save_filename.exists():
+            # IDL never reached the save, e.g. an early return or a missing tcsh
+            raise SSWIDLError(f'IDL did not save any results.\n{stderr}')

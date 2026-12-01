@@ -404,11 +404,11 @@ def test_raise_exceptions_false(idl_env):
     assert idl_env.run(script, raise_exceptions=False)['a'] == 1
 
 
-def test_license_error(render_env):
+def test_license_error(render_env, tmp_path):
     # The message IDL 9.3 prints when it cannot find a licence
     output = subprocess.CompletedProcess([], 0, stdout='', stderr='% Failed to acquire license.')
     with pytest.raises(IDLLicenseError):
-        render_env._check_for_errors(output)
+        render_env._check_for_errors(output, tmp_path / 'idl_vars.sav')
 
 
 def test_header_footer_from_file(idl_env, tmp_path):
