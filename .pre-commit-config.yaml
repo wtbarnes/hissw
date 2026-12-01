@@ -47,9 +47,6 @@ repos:
     rev: v1.50.3
     hooks:
       - id: typos
-      - id: codespell
-        additional_dependencies:
-        - tomli
 
   - repo: https://github.com/rvben/rumdl-pre-commit
     rev: v0.3.10
